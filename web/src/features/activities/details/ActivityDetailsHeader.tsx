@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Card, Badge, CardMedia, Box, Typography, Button } from '@mui/material'
 import { Link } from 'react-router'
 import { formatDate } from '../../../lib/utils/util'
@@ -7,7 +8,7 @@ type Props = {
 }
 
 export default function ActivityDetailsHeader({ activity }: Props) {
-  const isCancelled = false
+  const [isCancelled, setIsCancelled] = useState(false);
   const isHost = true
   const isGoing = true
   const loading = false
@@ -76,7 +77,7 @@ export default function ActivityDetailsHeader({ activity }: Props) {
               <Button
                 variant="contained"
                 color={isCancelled ? 'success' : 'error'}
-                onClick={() => {}}
+                onClick={() => setIsCancelled(!isCancelled)}
               >
                 {isCancelled ? 'Re-activate Activity' : 'Cancel Activity'}
               </Button>
@@ -84,7 +85,7 @@ export default function ActivityDetailsHeader({ activity }: Props) {
                 variant="contained"
                 color="primary"
                 component={Link}
-                to={`/manage/activityId`}
+                to={`/manage/${activity.id}`}
                 disabled={isCancelled}
               >
                 Manage Event
