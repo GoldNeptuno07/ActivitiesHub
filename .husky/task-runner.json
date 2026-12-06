@@ -12,7 +12,7 @@
       "name": "Lint web",
       "group": "pre-commit",
       "command": "npx",
-      "args": ["--loglevel=warn", "lint-staged"],
+      "args": ["lint-staged"],
       "cwd": "web"
     }
   ]
